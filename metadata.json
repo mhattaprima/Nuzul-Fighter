@@ -1,0 +1,6 @@
+{
+  "name": "Nuzul Fighter",
+  "description": "Game pertarungan pixel art bergaya arcade klasik di arena warnet. Kendalikan Nuzul dengan berbagai kombinasi serangan melawan monster bayangan Jaki dalam 4 level kesulitan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --arcade-navy: #14182b;
+    --arcade-gold: #ffd43b;
+    --arcade-orange: #ff8c24;
+    --arcade-red: #d92626;
+    --arcade-crimson: #9e1118;
+    --arcade-cream: #f4e6c8;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #11131d;
+    font-family: "Silkscreen", "Press Start 2P", ui-monospace, monospace;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+  }
+}
+
+.font-arcade {
+  font-family: "Press Start 2P", "Silkscreen", ui-monospace, monospace;
+}
+
+.font-pixel {
+  font-family: "Silkscreen", "Press Start 2P", ui-monospace, monospace;
+}
+
+.pixelated {
+  image-rendering: -moz-crisp-edges;
+  image-rendering: -webkit-crisp-edges;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.text-stroke-dark {
+  -webkit-text-stroke: 2px #14182b;
+  paint-order: stroke fill;
+  text-shadow:
+    2px 2px 0 #14182b,
+    -1px -1px 0 #14182b,
+    1px -1px 0 #14182b,
+    -1px 1px 0 #14182b;
+}
+
+.text-stroke-heavy {
+  -webkit-text-stroke: 4px #14182b;
+  paint-order: stroke fill;
+  text-shadow:
+    0 4px 0 #14182b,
+    3px 3px 0 #14182b,
+    -2px -2px 0 #14182b;
+}
+
+.arcade-panel {
+  background-color: #1b2038;
+  border: 3px solid #f4e6c8;
+  box-shadow:
+    0 0 0 3px #14182b,
+    0 8px 0 rgba(10, 12, 22, 0.72);
+}
+
+.arcade-btn {
+  border: 3px solid #14182b;
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.28),
+    0 4px 0 #14182b;
+  transition: transform 90ms ease, filter 120ms ease;
+}
+
+.arcade-btn:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.arcade-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.25),
+    0 1px 0 #14182b;
+}
+
+.arcade-btn:focus-visible {
+  outline: 3px solid #ffd43b;
+  outline-offset: 2px;
+}
+
+.touch-btn {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+@keyframes announce-pop {
+  0% {
+    opacity: 0;
+    transform: scale(1.45) translateY(-6px);
+  }
+  18% {
+    opacity: 1;
+    transform: scale(0.96) translateY(0);
+  }
+  30% {
+    transform: scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-announce {
+  animation: announce-pop 190ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-announce {
+    animation: none;
+  }
+}
